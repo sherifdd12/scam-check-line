@@ -10,5 +10,7 @@ node_modules/
 robot-output/
 dist/
 worker-configuration.d.ts
+__pycache__/
+*.pyc
 .DS_Store
 Thumbs.db
