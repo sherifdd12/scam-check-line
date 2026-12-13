@@ -196,7 +196,7 @@ def build_wav(tmp: str, steps) -> str:
         mp3 = os.path.join(tmp, f"s{i}.mp3")
         for attempt in range(5):
             if subprocess.run(
-                ["edge-tts", "--voice", VOICE, "--text", text, "--write-media", mp3],
+                [sys.executable, "-m", "edge_tts", "--voice", VOICE, "--text", text, "--write-media", mp3],
                 capture_output=True,
             ).returncode == 0:
                 break
@@ -334,26 +334,46 @@ async def run_one(name: str, key: str, test_radar: bool, save_audio: bool) -> di
 
 
 async def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    flags = {a for a in sys.argv[1:] if a.startswith("--")}
-    target = args[0] if args else "core8"
+    raw_args = sys.argv[1:]
+    flags = {a for a in raw_args if a.startswith("--")}
+    parallel = 1
+    args = []
+    i = 0
+    while i < len(raw_args):
+        if raw_args[i] == "--parallel" and i + 1 < len(raw_args):
+            parallel = max(1, int(raw_args[i + 1]))
+            i += 2
+            continue
+        if not raw_args[i].startswith("--"):
+            args.append(raw_args[i])
+        i += 1
+
     test_radar = "--radar" in flags
     save_audio = "--audio" in flags
     key = load_key()
 
-    if target == "all":
-        names = list(SCENARIOS.keys())
-    elif target == "core8":
+    if not args or args == ["core8"]:
         names = CORE_8
-    elif target in SCENARIOS:
-        names = [target]
+    elif args == ["all"]:
+        names = list(SCENARIOS.keys())
     else:
-        print(f"Unknown scenario '{target}'. Choose one of: all, core8, {', '.join(SCENARIOS.keys())}")
-        sys.exit(2)
+        names = []
+        for a in args:
+            if a not in SCENARIOS:
+                print(f"Unknown scenario '{a}'. Choose from: all, core8, {', '.join(SCENARIOS.keys())}")
+                sys.exit(2)
+            names.append(a)
 
-    results = []
-    for name in names:
-        results.append(await run_one(name, key, test_radar=test_radar, save_audio=save_audio))
+    if parallel > 1 and len(names) > 1:
+        sem = asyncio.Semaphore(parallel)
+        async def bounded(n):
+            async with sem:
+                return await run_one(n, key, test_radar=test_radar, save_audio=save_audio)
+        results = list(await asyncio.gather(*(bounded(n) for n in names)))
+    else:
+        results = []
+        for name in names:
+            results.append(await run_one(name, key, test_radar=test_radar, save_audio=save_audio))
 
     print("\n=== SUMMARY ===")
     for r in results:

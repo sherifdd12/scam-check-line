@@ -71,7 +71,8 @@ const RED_FLAG_PATTERNS: Record<RedFlagId, RegExp[]> = {
     /\bgift\s*cards?\b/i,
     /\b(?:apple|google\s*play|target|amazon|steam|ebay|vanilla|visa)\s*(?:gift\s*)?cards?\b/i,
     /\b(?:bitcoin|crypto(?:currency)?|btc|ethereum|eth|usdt|tether|crypto\s*atm|bitcoin\s*atm|coinbase|wallet\s*address)\b/i,
-    /\b(?:wire\s*(?:transfer|money|the\s*money|it)|western\s*union|moneygram|money\s*order|zelle|venmo|cash\s*app|gold\s*bars?|cash\s*courier|courier\s*to\s*pick\s*up)\b/i,
+    /\b(?:wire\s+(?:\w+\s+){0,3}(?:transfer|money|cash|funds|back|it)|western\s*union|moneygram|money\s*order|zelle|venmo|cash\s*app|gold\s*bars?|cash\s*courier|courier\s*to\s*pick\s*up)\b/i,
+    /\bcheck\b[^.!?]{0,60}\b(?:send|wire|return)\b[^.!?]{0,30}\bback\b/i,
   ],
   money_requested: [
     /\b(?:owe|owed|owing)\s+(?:money|taxes|back\s*taxes|a\s*fine|a\s*fee)\b/i,
