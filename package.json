@@ -1,0 +1,24 @@
+{
+  "name": "scam-check-line",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scam Check Line: a calm voice-first phone hotline and live Scam Radar helping older adults and families check suspicious calls and texts before paying anyone.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "sim": "node tools/sim.mjs",
+    "setup:secrets": "node tools/setup-secrets.mjs",
+    "setup:browser": "node tools/setup-browser-calls.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "typescript": "^5.6.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.0.0",
+    "ws": "^8.18.0"
+  }
+}

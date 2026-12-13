@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.dev.vars
+.secrets.env
+.env
+.env.*
+*.mp3
+*.wav
+*.webm
+robot-output/
+dist/
+worker-configuration.d.ts
+.DS_Store
+Thumbs.db
