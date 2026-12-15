@@ -38,6 +38,8 @@ Every day, older adults lose life savings to IRS impersonators, fake bank fraud 
 - **Keeping Live Scam Radar fast inside Workers limits:** Rather than hitting KV with 7+ daily reads per SSE tick, we maintain a single compact `radar:snapshot` KV record plus in-isolate pub/sub listeners and bounded 30-second SSE streams (with `EventSource` automatic reconnect), delivering instant updates during calls while staying well inside Cloudflare Workers subrequest quotas.
 - **Protecting verdicts from STT split-turns:** Long spoken answers can be split by speech recognition into two turns; verdicts and safety stop warnings are sent with `interruptible: false, preemptible: false` and a brief quiet window so callers always hear their next steps and report code cleanly.
 
+- **Slow speakers split into many turns:** In our recorded demo, an older-sounding caller paused mid-sentence and speech-to-text delivered one sentence as four turns, each counted as an answered question, so the verdict came far too early. A caller turn that arrives within 4 seconds of a question is now treated as the rest of their sentence, with a regression test.
+
 ## Accomplishments that we're proud of
 
 - End-to-end voice safety hotline accessible to international judges right in the browser without needing a phone number.
