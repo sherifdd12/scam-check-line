@@ -29,7 +29,7 @@ const mockLlm: ChatStream = async function* (messages) {
 async function runSimulatedCall(turns: string[], opts?: { isTest?: boolean; testRadar?: boolean; dtmfAfter?: string[] }) {
   const store = new MemoryStore();
   const out: Outgoing[] = [];
-  let nowMs = Date.parse("2026-12-13T12:00:00Z");
+  let nowMs = Date.now(); // the radar counts "today" by the real clock
   const session = new ScamCheckSession({
     send: (m) => out.push(m),
     llm: mockLlm,
@@ -295,6 +295,35 @@ describe("Deterministic scam classifier across all 9 scam types + safe + suspici
     expect(rep?.sensitiveBlocked).toBe(true);
     expect(JSON.stringify(rep)).not.toContain("4532");
     expect(JSON.stringify(rep)).not.toContain("four five three two");
+  });
+});
+
+describe("Slow speakers", () => {
+  it("does not count a sentence split into fragments as answered questions", async () => {
+    const out: Outgoing[] = [];
+    let nowMs = Date.parse("2026-12-15T12:00:00Z");
+    const session = new ScamCheckSession({
+      send: (m) => out.push(m),
+      llm: mockLlm,
+      store: new MemoryStore(),
+      salt: "test-salt",
+      now: () => new Date(nowMs),
+      maxCallMs: 0,
+      later: (_ms, fn) => fn(),
+    });
+    await session.handle({ type: "setup", callSid: "CA0123456789abcdef0123456789abcdef", from: "+15551234567" });
+    const fragments = [
+      "Hello.",
+      "My grandson just called me crying.",
+      "He says he had a car accident.",
+      "He's in jail, and he needs bail money right away.",
+      "And he said not to tell his parents.",
+    ];
+    for (const f of fragments) {
+      nowMs += 1500; // speech-to-text finalised each pause as its own turn
+      await session.handle({ type: "prompt", voicePrompt: f, last: true });
+    }
+    expect(session.state.verdictDelivered).toBe(false);
   });
 });
 

@@ -55,6 +55,9 @@ export interface SessionDeps {
 
 const MAX_HISTORY = 14;
 const DEFAULT_MAX_CALL_MS = 10 * 60_000;
+/** A caller turn this soon after we asked a question is the rest of their sentence, not an answer
+ *  (slow speakers pause mid-sentence and speech-to-text splits the turn). */
+const SPLIT_TURN_MS = 4000;
 
 const VALID_SCAM_TYPES = new Set<string>([
   "government_impersonation",
@@ -87,6 +90,7 @@ export class ScamCheckSession {
   private ended = false;
   private maxTimer: ReturnType<typeof setTimeout> | null = null;
   private voiceSent = false;
+  private lastQuestionAt = 0;
 
   constructor(private d: SessionDeps) {
     this.now = d.now ?? (() => new Date());
@@ -278,6 +282,13 @@ export class ScamCheckSession {
   }
 
   private async handleCheckTurn(utterance: string) {
+    const nowMs = this.now().getTime();
+    if (this.check.lastAskedFlag && nowMs - this.lastQuestionAt < SPLIT_TURN_MS) {
+      // The caller was still talking: the question was never heard, so it is not asked or answered yet.
+      this.check.askedFlags.delete(this.check.lastAskedFlag);
+      this.check.questionsAsked = Math.max(0, this.check.questionsAsked - 1);
+      this.check.lastAskedFlag = null;
+    }
     ingestUtterance(this.check, utterance);
     const assessment = classifyCheck(this.check);
 
@@ -292,6 +303,7 @@ export class ScamCheckSession {
     this.check.lastAskedFlag = nextFlag;
     this.check.askedFlags.add(nextFlag);
     this.check.questionsAsked += 1;
+    this.lastQuestionAt = nowMs;
 
     const system = buildQuestionSystemPrompt(assessment, nextFlag, this.check.turns);
     const fallbackQuestion = `Thank you for sharing that. ${RED_FLAGS[nextFlag].question}`;
