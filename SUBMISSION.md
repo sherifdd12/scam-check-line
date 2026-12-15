@@ -6,7 +6,7 @@
 **Phone number:** +1 251 512 2376 (US, inbound voice)
 **Live Web & Browser Hotline (no phone needed):** https://scam-check-line.sherifdd.workers.dev
 **Code (MIT):** https://github.com/sherifdd12/scam-check-line
-**Video:** *(to be recorded and linked between Jan 15 and Jan 22, 2027)*
+**Video:** https://youtu.be/sZy_ALcyH5Q
 **Built with:** twilio, conversationrelay, twilio-voice-sdk, cloudflare-workers, cloudflare-kv, typescript, websockets, sse, groq, gpt-oss, google-chirp3-hd
 
 ---
