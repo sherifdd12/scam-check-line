@@ -18,7 +18,7 @@
     "LLM_REASONING_EFFORT": "low",
     "TTS_PROVIDER": "Google",
     "TTS_VOICE": "en-US-Chirp3-HD-Leda",
-    "PUBLIC_PHONE": "",
+    "PUBLIC_PHONE": "+1 251 512 2376",
     "LOG_DIALOGUE": "0"
   },
   "kv_namespaces": [

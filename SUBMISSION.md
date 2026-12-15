@@ -3,6 +3,7 @@
 **Project name:** Scam Check Line
 **Tagline:** Got a strange call or text? Call us before you pay anyone. A calm voice hotline with family report codes and a live Scam Radar.
 **Track:** Track 1 (Twilio Voice AI Hackathon)
+**Phone number:** +1 251 512 2376 (US, inbound voice)
 **Live Web & Browser Hotline (no phone needed):** https://scam-check-line.sherifdd.workers.dev
 **Code (MIT):** https://github.com/sherifdd12/scam-check-line
 **Video:** *(to be recorded and linked between Jan 15 and Jan 22, 2027)*
@@ -42,7 +43,7 @@ Every day, older adults lose life savings to IRS impersonators, fake bank fraud 
 - End-to-end voice safety hotline accessible to international judges right in the browser without needing a phone number.
 - Deterministic safety guardrails that catch both typed and spoken card numbers, SSNs, passwords, and OTPs before they ever reach the LLM.
 - Live Scam Radar that visibly animates and updates in real time while a call is in progress.
-- Full automated test coverage: TypeScript strict mode, 25 Vitest tests across all 9 scam categories + genuine safe calls + card-number interception + security/rate-limiting, plus an automated headless-Chromium robot caller covering 8–11 voice scenarios.
+- Full automated test coverage: TypeScript strict mode, 26 Vitest tests across all 9 scam categories + genuine safe calls + card-number interception + security/rate-limiting, plus an automated headless-Chromium robot caller covering 8–11 voice scenarios.
 
 ## What we learned
 
@@ -56,11 +57,11 @@ Multilingual support (Spanish, Arabic, Mandarin, and more via ConversationRelay 
 
 ## Testing Instructions (for Judges)
 
-1. Open **https://scam-check-line.sherifdd.workers.dev** and click **"Talk to it in your browser"** (allow microphone access).
+1. Call **+1 251 512 2376**, or open **https://scam-check-line.sherifdd.workers.dev** and click **"Talk to it in your browser"** (allow microphone access). The browser works from any country at no cost to you.
 2. Wait for the short greeting, then describe a suspicious call — for example: *"Someone claiming to be from the IRS called saying I owe back taxes and must pay with Apple gift cards today."*
 3. Answer Claire's 2–3 follow-up questions (or try starting to read a fake card number like *"My card number is four five three two eight nine zero one"* to see the instant safety interruption).
 4. Watch the **Live Scam Radar** below update while the call is active and immediately when the verdict is delivered.
-5. Press **1** on the on-screen keypad to hear your next steps again, or type the spoken `SC-XXXX` code into **Family Report Lookup** to view the anonymized report.
+5. Press **1** on your phone keypad (or the on-screen keypad) to hear your next steps again, or type the spoken `SC-XXXX` code into **Family Report Lookup** to view the anonymized report.
 
 ## New & Existing
 

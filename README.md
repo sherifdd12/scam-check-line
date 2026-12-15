@@ -2,7 +2,7 @@
 
 **"Got a strange call or text? Call us before you pay anyone."**
 
-Scam Check Line is a calm, voice-first phone hotline and live **Scam Radar** built for older adults and their families. Call in (or click **"Talk to it in your browser"** — no phone number needed), describe a suspicious call, text, or pop-up out loud, answer 3–5 short questions, and get a clear verdict (**Likely scam / Suspicious / Probably fine**), concrete next steps, and a short report code (e.g., `SC-4821`) that family members can look up online.
+Scam Check Line is a calm, voice-first phone hotline and live **Scam Radar** built for older adults and their families. Call **+1 251 512 2376** (or click **"Talk to it in your browser"** on the website, no phone needed), describe a suspicious call, text, or pop-up out loud, answer 3–5 short questions, and get a clear verdict (**Likely scam / Suspicious / Probably fine**), concrete next steps, and a short report code (e.g., `SC-4821`) that family members can look up online.
 
 Built for the **Twilio Voice AI Hackathon — Track 1**.
 
